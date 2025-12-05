@@ -231,7 +231,7 @@ patternButtons.forEach(button => {
 
 // Save design
 saveDesignBtn.addEventListener('click', () => {
-    alert('¡Diseño guardado! Muestra este diseño cuando vengas al salón. 🎨');
+    alert('Дизайн сохранен! Покажите этот дизайн, когда придете в салон. 🎨');
     // In a real app, you could save to localStorage or send to server
     localStorage.setItem('nailDesign', JSON.stringify(currentDesign));
 });
@@ -292,7 +292,7 @@ bookingForm.addEventListener('submit', (e) => {
     const data = Object.fromEntries(formData);
     
     // In a real app, you would send this to a server
-    alert('¡Reserva enviada! Te contactaremos pronto para confirmar tu cita. 💅✨');
+    alert('Запись отправлена! Мы скоро свяжемся с вами для подтверждения записи. 💅✨');
     
     // Reset form
     bookingForm.reset();
@@ -313,7 +313,7 @@ const newsletterForm = document.querySelector('.newsletter-form');
 newsletterForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const email = newsletterForm.querySelector('input[type="email"]').value;
-    alert(`¡Gracias por suscribirte! Te enviaremos ofertas exclusivas a ${email} 🎉`);
+    alert(`Спасибо за подписку! Мы отправим эксклюзивные предложения на ${email} 🎉`);
     newsletterForm.reset();
 });
 
