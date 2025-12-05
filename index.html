@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diana UG - Salón de Uñas Innovador</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <span>Diana UG</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#diseñador">Diseñador</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+                <li><a href="#reservas">Reservas</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-background">
+            <div class="particles"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="gradient-text">Belleza</span> en Cada Detalle
+            </h1>
+            <p class="hero-subtitle">Transformamos tus uñas en obras de arte</p>
+            <div class="hero-buttons">
+                <a href="#reservas" class="btn btn-primary">Reservar Cita</a>
+                <a href="#diseñador" class="btn btn-secondary">Diseña tus Uñas</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <p class="section-subtitle">Tecnología y arte en cada servicio</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Manicure Clásico</h3>
+                    <p>Cuidado completo de tus uñas con técnicas tradicionales mejoradas</p>
+                    <div class="service-price">Desde $25</div>
+                </div>
+                <div class="service-card featured">
+                    <div class="service-badge">Popular</div>
+                    <div class="service-icon">
+                        <i class="fas fa-sparkles"></i>
+                    </div>
+                    <h3>Uñas Acrílicas</h3>
+                    <p>Extensiones duraderas con acabado perfecto y diseño personalizado</p>
+                    <div class="service-price">Desde $45</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Gelish Premium</h3>
+                    <p>Esmaltado en gel de larga duración con brillo intenso</p>
+                    <div class="service-price">Desde $35</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>Diseños Artísticos</h3>
+                    <p>Arte en miniatura: flores, gemas, efectos 3D y más</p>
+                    <div class="service-price">Desde $50</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Tratamiento Spa</h3>
+                    <p>Relajación y cuidado profundo para manos y uñas</p>
+                    <div class="service-price">Desde $40</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Paquetes Premium</h3>
+                    <p>Experiencia completa con múltiples servicios combinados</p>
+                    <div class="service-price">Desde $80</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeria" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Nuestra Galería</h2>
+            <p class="section-subtitle">Inspírate con nuestros trabajos</p>
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="classic">Clásico</button>
+                <button class="filter-btn" data-filter="artistic">Artístico</button>
+                <button class="filter-btn" data-filter="premium">Premium</button>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="artistic">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400" alt="Uñas artísticas">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="premium">
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400" alt="Uñas premium">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="classic">
+                    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400" alt="Uñas clásicas">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="artistic">
+                    <img src="https://images.unsplash.com/photo-1604654894700-75f0a7b0e8b8?w=400" alt="Diseño artístico">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="premium">
+                    <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400" alt="Uñas elegantes">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="artistic">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400" alt="Arte en uñas">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nail Designer Section -->
+    <section id="diseñador" class="nail-designer">
+        <div class="container">
+            <h2 class="section-title">Diseñador Virtual de Uñas</h2>
+            <p class="section-subtitle">Crea y visualiza tu diseño antes de venir</p>
+            <div class="designer-container">
+                <div class="designer-preview">
+                    <div class="hand-preview">
+                        <div class="nail" id="nail-1">
+                            <div class="nail-content"></div>
+                        </div>
+                        <div class="nail" id="nail-2">
+                            <div class="nail-content"></div>
+                        </div>
+                        <div class="nail" id="nail-3">
+                            <div class="nail-content"></div>
+                        </div>
+                        <div class="nail" id="nail-4">
+                            <div class="nail-content"></div>
+                        </div>
+                        <div class="nail" id="nail-5">
+                            <div class="nail-content"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="designer-controls">
+                    <div class="control-group">
+                        <label>Color Base</label>
+                        <div class="color-picker">
+                            <input type="color" id="base-color" value="#ff6b9d">
+                            <div class="color-presets">
+                                <div class="color-preset" data-color="#ff6b9d" style="background: #ff6b9d"></div>
+                                <div class="color-preset" data-color="#c44569" style="background: #c44569"></div>
+                                <div class="color-preset" data-color="#f8b500" style="background: #f8b500"></div>
+                                <div class="color-preset" data-color="#6c5ce7" style="background: #6c5ce7"></div>
+                                <div class="color-preset" data-color="#00b894" style="background: #00b894"></div>
+                                <div class="color-preset" data-color="#ffffff" style="background: #ffffff"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label>Efecto</label>
+                        <select id="effect-select">
+                            <option value="none">Ninguno</option>
+                            <option value="glitter">Glitter</option>
+                            <option value="gradient">Degradado</option>
+                            <option value="marble">Mármol</option>
+                            <option value="dots">Puntos</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Diseño Artístico</label>
+                        <div class="pattern-buttons">
+                            <button class="pattern-btn" data-pattern="flower">🌺</button>
+                            <button class="pattern-btn" data-pattern="star">⭐</button>
+                            <button class="pattern-btn" data-pattern="heart">❤️</button>
+                            <button class="pattern-btn" data-pattern="gem">💎</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="save-design">Guardar Diseño</button>
+                    <button class="btn btn-secondary" id="reset-design">Reiniciar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonios" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Lo que Dicen Nuestras Clientes</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial-card active">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Increíble experiencia! Las uñas quedaron perfectas y el servicio es excepcional. Definitivamente volveré."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div class="author-info">
+                            <h4>María González</h4>
+                            <p>Cliente desde 2023</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"El diseñador virtual es genial! Pude ver cómo quedarían antes de venir. Muy innovador y profesional."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h4>Ana Martínez</h4>
+                            <p>Cliente desde 2024</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"La mejor calidad y atención. Mis uñas duraron más de 3 semanas perfectas. Totalmente recomendado!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">L</div>
+                        <div class="author-info">
+                            <h4>Laura Sánchez</h4>
+                            <p>Cliente desde 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-nav">
+                <button class="nav-dot active" data-slide="0"></button>
+                <button class="nav-dot" data-slide="1"></button>
+                <button class="nav-dot" data-slide="2"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="reservas" class="booking">
+        <div class="container">
+            <h2 class="section-title">Reserva tu Cita</h2>
+            <p class="section-subtitle">Elige el servicio y fecha que prefieras</p>
+            <div class="booking-form-container">
+                <form class="booking-form" id="booking-form">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" required placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" required placeholder="Tu teléfono">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" required placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Servicio</label>
+                        <select required>
+                            <option value="">Selecciona un servicio</option>
+                            <option value="manicure">Manicure Clásico</option>
+                            <option value="acrilicas">Uñas Acrílicas</option>
+                            <option value="gelish">Gelish Premium</option>
+                            <option value="artistico">Diseños Artísticos</option>
+                            <option value="spa">Tratamiento Spa</option>
+                            <option value="premium">Paquete Premium</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input type="date" required id="date-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Hora</label>
+                        <select required>
+                            <option value="">Selecciona una hora</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">01:00 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                            <option value="18:00">06:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensaje (Opcional)</label>
+                        <textarea placeholder="Cuéntanos sobre tu diseño preferido..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Confirmar Reserva</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Ubicación</h3>
+                            <p>Tu dirección aquí<br>Ciudad, País</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Teléfono</h3>
+                            <p>+123 456 7890</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>info@dianaug.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Horarios</h3>
+                            <p>Lun - Sáb: 9:00 AM - 7:00 PM<br>Domingo: 10:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <p>Mapa de ubicación</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-gem"></i>
+                        <span>Diana UG</span>
+                    </div>
+                    <p>Transformando uñas en obras de arte con tecnología y pasión.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#galeria">Galería</a></li>
+                        <li><a href="#reservas">Reservas</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#">Manicure</a></li>
+                        <li><a href="#">Uñas Acrílicas</a></li>
+                        <li><a href="#">Gelish</a></li>
+                        <li><a href="#">Diseños Artísticos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Suscríbete para recibir ofertas exclusivas</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Tu email">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Diana UG. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Gallery -->
+    <div class="modal" id="gallery-modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modal-image">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

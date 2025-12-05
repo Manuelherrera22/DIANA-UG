@@ -1,0 +1,19 @@
+{
+  "name": "diana-ug-salon",
+  "version": "1.0.0",
+  "description": "Sitio web innovador para salón de uñas Diana UG",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Sitio estático - abre index.html en tu navegador'",
+    "deploy": "echo 'Listo para deploy en Netlify'"
+  },
+  "keywords": [
+    "salon",
+    "uñas",
+    "manicure",
+    "beauty"
+  ],
+  "author": "Diana UG",
+  "license": "ISC"
+}
+

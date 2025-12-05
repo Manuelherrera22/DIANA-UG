@@ -1,0 +1,4 @@
+# Redirecciones para Netlify
+# Todas las rutas van al index.html para soportar navegación SPA
+/*    /index.html   200
+
