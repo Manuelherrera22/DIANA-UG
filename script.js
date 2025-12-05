@@ -95,18 +95,46 @@ modal.addEventListener('click', (e) => {
     }
 });
 
+// Designer Tabs
+const designerTabs = document.querySelectorAll('.designer-tab');
+const handsPreview = document.getElementById('hands-preview');
+const feetPreview = document.getElementById('feet-preview');
+
+designerTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        const tabType = tab.getAttribute('data-tab');
+        
+        // Update tabs
+        designerTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        // Update previews
+        if (tabType === 'hands') {
+            handsPreview.classList.add('active');
+            feetPreview.classList.remove('active');
+            updateNailColor(currentDesign.color, 'hands');
+        } else {
+            feetPreview.classList.add('active');
+            handsPreview.classList.remove('active');
+            updateNailColor(currentDesign.color, 'feet');
+        }
+    });
+});
+
 // Nail Designer
 const baseColorInput = document.getElementById('base-color');
 const effectSelect = document.getElementById('effect-select');
 const patternButtons = document.querySelectorAll('.pattern-btn');
 const nails = document.querySelectorAll('.nail .nail-content');
+const toeNails = document.querySelectorAll('.toe-nail .nail-content');
 const saveDesignBtn = document.getElementById('save-design');
 const resetDesignBtn = document.getElementById('reset-design');
 
 let currentDesign = {
     color: '#ff6b9d',
     effect: 'none',
-    pattern: null
+    pattern: null,
+    type: 'hands'
 };
 
 // Color presets
@@ -114,34 +142,42 @@ document.querySelectorAll('.color-preset').forEach(preset => {
     preset.addEventListener('click', () => {
         const color = preset.getAttribute('data-color');
         baseColorInput.value = color;
-        updateNailColor(color);
+        const activeType = handsPreview.classList.contains('active') ? 'hands' : 'feet';
+        updateNailColor(color, activeType);
         currentDesign.color = color;
     });
 });
 
 // Base color change
 baseColorInput.addEventListener('input', (e) => {
-    updateNailColor(e.target.value);
+    const activeType = handsPreview.classList.contains('active') ? 'hands' : 'feet';
+    updateNailColor(e.target.value, activeType);
     currentDesign.color = e.target.value;
 });
 
-function updateNailColor(color) {
-    nails.forEach(nail => {
+function updateNailColor(color, type = 'hands') {
+    const targetNails = type === 'hands' ? nails : toeNails;
+    
+    targetNails.forEach(nail => {
         nail.style.background = color;
         // Remove previous effects
         nail.className = 'nail-content';
     });
-    applyEffect(currentDesign.effect);
+    applyEffect(currentDesign.effect, type);
+    currentDesign.type = type;
 }
 
 // Effect selection
 effectSelect.addEventListener('change', (e) => {
     currentDesign.effect = e.target.value;
-    applyEffect(e.target.value);
+    const activeType = handsPreview.classList.contains('active') ? 'hands' : 'feet';
+    applyEffect(e.target.value, activeType);
 });
 
-function applyEffect(effect) {
-    nails.forEach(nail => {
+function applyEffect(effect, type = 'hands') {
+    const targetNails = type === 'hands' ? nails : toeNails;
+    
+    targetNails.forEach(nail => {
         // Remove all effect classes
         nail.classList.remove('glitter', 'gradient', 'marble', 'dots');
         
@@ -201,7 +237,12 @@ patternButtons.forEach(button => {
         currentDesign.pattern = pattern;
         
         // Add pattern emoji to nails
-        nails.forEach(nail => {
+        const activeType = handsPreview.classList.contains('active') ? 'hands' : 'feet';
+        const targetNails = activeType === 'hands' 
+            ? document.querySelectorAll('.nail') 
+            : document.querySelectorAll('.toe-nail');
+        
+        targetNails.forEach(nail => {
             const emoji = button.textContent;
             if (!nail.querySelector('.pattern-emoji')) {
                 const emojiEl = document.createElement('div');
@@ -238,15 +279,17 @@ saveDesignBtn.addEventListener('click', () => {
 
 // Reset design
 resetDesignBtn.addEventListener('click', () => {
+    const activeType = handsPreview.classList.contains('active') ? 'hands' : 'feet';
     currentDesign = {
         color: '#ff6b9d',
         effect: 'none',
-        pattern: null
+        pattern: null,
+        type: activeType
     };
     baseColorInput.value = '#ff6b9d';
     effectSelect.value = 'none';
-    updateNailColor('#ff6b9d');
-    applyEffect('none');
+    updateNailColor('#ff6b9d', activeType);
+    applyEffect('none', activeType);
     
     // Remove pattern emojis
     document.querySelectorAll('.pattern-emoji').forEach(el => el.remove());
@@ -381,6 +424,62 @@ window.addEventListener('scroll', () => {
     if (hero) {
         hero.style.transform = `translateY(${scrolled * 0.5}px)`;
     }
+});
+
+// Stats Counter Animation
+function animateCounter(element) {
+    const target = parseInt(element.getAttribute('data-target'));
+    const duration = 2000;
+    const increment = target / (duration / 16);
+    let current = 0;
+    
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            element.textContent = target + (element.getAttribute('data-target') === '98' ? '%' : '+');
+            clearInterval(timer);
+        } else {
+            element.textContent = Math.floor(current) + (element.getAttribute('data-target') === '98' ? '%' : '+');
+        }
+    }, 16);
+}
+
+// Intersection Observer for Stats
+const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const statNumbers = entry.target.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                if (!stat.classList.contains('animated')) {
+                    stat.classList.add('animated');
+                    animateCounter(stat);
+                }
+            });
+        }
+    });
+}, { threshold: 0.5 });
+
+const statsSection = document.querySelector('.stats');
+if (statsSection) {
+    statsObserver.observe(statsSection);
+}
+
+// Scroll to Top Button
+const scrollTopBtn = document.getElementById('scroll-top');
+
+window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 300) {
+        scrollTopBtn.classList.add('show');
+    } else {
+        scrollTopBtn.classList.remove('show');
+    }
+});
+
+scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
 });
 
 // Add loading animation
